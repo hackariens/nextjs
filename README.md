@@ -18,12 +18,13 @@
 Software:
 
 - [task](https://taskfile.dev/)
-- [nodejs](https://nodejs.org/)
+- [nodejs](https://nodejs.org/) (see `.nvmrc`)
 - [lampy](https://github.com/koromerzhin/lampy)
 
 Config:
 
-docker swarm
+- docker swarm
+- external network `proxylampy`
 
 Hosts:
 
@@ -36,9 +37,17 @@ git clone --recursive git@github.com:hackariens/nextjs.git nextjs
 cd nextjs
 ```
 
-## Environnment
+The `taskfiles/` directory is a git submodule; `--recursive` is required.
 
-Edit .env with .env.example
+## Environment
+
+```sh
+cp .env.example .env   # or: task env:init
+```
+
+`.env` drives the Taskfile variables: `STACK=nextjs`,
+`FOLDERPHAR=apps`, `FOLDERLAMPY=./lampy`,
+`DOCKERCOMPOSEFILE=docker-compose-lampy.yml`.
 
 ## Create apps
 
@@ -46,11 +55,40 @@ Edit .env with .env.example
 task create:apps
 ```
 
+Scaffolds `apps/` via `create-next-app` (TypeScript, ESLint, Tailwind,
+App Router, no src dir, no import alias, npm, no turbopack). The step is
+skipped when `apps/` already exists. Runs non-interactively.
+
 ## Launch
 
-``` sh
-task nextjs:exec
+```sh
+task hooks:install   # once, to enable committed git hooks
+task exec            # pull images, create apps, deploy, wait, list
 ```
+
+Open `https://nextjs.traefik.me` once the `www` service is ready.
+
+Shell into the running container:
+
+```sh
+task bash
+```
+
+## Lint
+
+```sh
+task lint:all
+```
+
+Runs yamllint, markdownlint, actionlint and `docker compose config`.
+
+## Release
+
+```sh
+npm run release
+```
+
+release-it; requires the `main` branch and runs `task lint:all` first.
 
 ## Author
 
@@ -63,11 +101,10 @@ task nextjs:exec
 
 ## 🤝 Contributing
 
-Contributions, issues and feature requests are welcome!
-Feel free to check
-[issues page](https://github.com/hackariens/nextjs/issues).
-You can also take a look at the
-[contributing guide](https://github.com/hackariens/nextjs/blob/develop/CONTRIBUTING.md).
+Contributions, issues and feature requests are welcome! Feel free to check
+the [issues page](https://github.com/hackariens/nextjs/issues). You can
+also read the [contributing guide](https://github.com/hackariens/nextjs/blob/develop/CONTRIBUTING.md)
+and `AGENTS.md`.
 
 ## Show your support
 
