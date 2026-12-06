@@ -71,7 +71,7 @@ Open `https://nextjs.traefik.me` once the `www` service is ready.
 Shell into the running container:
 
 ```sh
-task bash
+task shell
 ```
 
 ## Lint

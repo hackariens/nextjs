@@ -29,7 +29,7 @@ cp .env.example .env   # or: task env:init
   Tailwind, App Router, no src dir, no import alias, npm, no turbopack)
 - `task exec` — full launch: pull images, create:apps, deploy stack, wait
   for `www`, list services
-- `task bash` — shell into the `www` container
+- `task shell` — shell into the `www` container
 - `task lint:all` — yamllint (`*.yml`), markdownlint (`*.md`, CHANGELOG
   excluded), actionlint (`.github/workflows`), `docker compose config`
 - `task hooks:install` — point `core.hooksPath` at committed `.githooks/`
